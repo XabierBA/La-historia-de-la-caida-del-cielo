@@ -60,7 +60,6 @@ public class PlayerController : MonoBehaviour
         if (CheckGround.isOnGround == true)
         {
             animator.SetBool("Jump",false);
-            animator.SetBool("Run",true);
         }
         
 

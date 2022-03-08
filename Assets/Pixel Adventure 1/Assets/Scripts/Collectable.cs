@@ -7,6 +7,10 @@ using TMPro;
 public class Collectable : MonoBehaviour
 {
 public TextMeshProUGUI fruitCount;
+void Start() {
+    int fleft = FindObjectOfType<FruitManager>().transform.GetChildCount();
+    fruitCount.text = "Fruits Left :: " + fleft;
+}
 private void OnTriggerEnter2D(Collider2D collision) {
     if(collision.CompareTag("Player"))
     {
