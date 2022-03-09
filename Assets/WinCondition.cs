@@ -1,30 +1,28 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class WinCondition : MonoBehaviour{
     public GameObject WinText;
-    public GameObject AllCollectedText;
-    public GameObject NotAllCollectedText;
-    public GameObject NoneCollected;
     private int fleft;
     public int fruits;
+    public GameManager gameManager;
+    public TextMeshProUGUI FinalTime;
+    public TextMeshProUGUI FruitCount;
 
 private void OnCollisionEnter2D(Collision2D collision2D) 
 {
-    int fleft = FindObjectOfType<FruitManager>().transform.GetChildCount();
+    int fleft = fruits - FindObjectOfType<FruitManager>().transform.GetChildCount();
+    
+
+    gameManager.stopTimer();
+    float time = gameManager.getTime();
+    FinalTime.text ="Has tardado = " + time.ToString("f2") + " s";
+    FruitCount.text="Has recolectado = "+fleft.ToString()+" frutas de "+fruits.ToString();
+    
     WinText.SetActive(true);
+    
 
-    if(fleft == 0){
-        AllCollectedText.SetActive(true);
-    }
-
-    else if(fleft > fruits && fleft != 0){
-        NotAllCollectedText.SetActive(true);
-    }
-
-    else if(fleft == fruits){
-        NoneCollected.SetActive(true);
-    }
 }
 }
